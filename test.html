@@ -4,34 +4,40 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/test.css') }}">
     <title>Quiz - Test Page</title>
 </head>
 <body>
-    <!-- QUESTION START -->
-    {% if question %}
-    <h1>{{ question }}</h1>
-    {% endif %}
-    <!-- QUESTION START -->
+    <div class="page-wrapper">
+        <div class="quiz-card">
+            <div class="bar">— ▢ ⨉</div>
+            <!-- QUESTION START -->
+            {% if question %}
+            <h1 class="question-title">{{ question }}</h1>
+            {% endif %}
+            <!-- QUESTION START -->
 
 
-    <!-- OPTION START -->
-    <form action="test" method="post">
-        <input type="hidden" name="q_id" value="{{quest_id}}">
-        <!-- Multiple choice -->
-        {% for answer in answers_list %}
-        <div>
-            <div>
-                <input type="radio" name="ans_text" value="{{ answer }}">{{ answer }}
-            </div>
+        <!-- OPTION START -->
+        <form action="test" method="post">
+            <input type="hidden" name="q_id" value="{{quest_id}}">
+            <!-- Multiple choice -->
+            <div class="answer-list">
+            {% for answer in answers_list %}
+            <label class="answer-option">
+                <input type="radio" name="ans_text" value="{{ answer }}" required>{{ answer }}
+            </label>
             {% endfor %}
-        </div>
+            </div>
 
         <!-- Tombol -->
         <div>
-            <input type="submit" value="Submit Answer">
+            <input type="submit" value="Submit Answer" class="submit-button">
         </div>
 
-    </form>
-    <!-- OPTION END -->
+        </form>
+        <!-- OPTION END -->
+        </div>
+    </div>
 </body>
 </html>

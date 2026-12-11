@@ -8,19 +8,25 @@
     <title>Quiz - Start Page</title>
 </head>
 <body>
-    <h2>Choose a quiz!</h2>
-    <form action="/" method="post">
-        <!-- Pilihan Quiz -->
-        <select name="quiz">
-            {% for id, name in quiz_list %} <!-- Jinja Feature -->
-            <option value="{{id}}">{{name}}</option>
-            {% endfor %}
-        </select>
+    <!-- Halaman secara keseluruhan -->
+    <div class="page-wrapper">
+        <!-- Box dari quiz -->
+        <div class="quiz-card">
+            <div class="bar">— ▢ ⨉</div>
+            <h1>Welcome to Quiz App</h1>
+        <form action="/" method="post" class="quiz-form">
+            <!-- Pilihan Quiz -->
+            <label>Pilih Kategori Quiz!:</label>
+            <select name="quiz">
+                {% for id, name in quiz_list %} <!-- Jinja Feature -->
+                <option value="{{id}}">{{name}}</option>
+                {% endfor %}
+            </select>
 
-        <!-- Tombol Submit -->
-        <p>
-            <input type="submit" value="Start Quiz">
-        </p>
-    </form>
+            <!-- Tombol Submit -->
+            <input type="submit" value="Start Quiz" class="start-button">
+        </form>
+        </div>
+    </div>
 </body>
 </html>

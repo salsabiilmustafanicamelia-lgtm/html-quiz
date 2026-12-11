@@ -81,12 +81,12 @@ def test():
 # === TEST UTILITY END - TEST PAGE ===
 
 def result():
-    html = render_template('result.html', right=session['answers'], total=session['total'])
+    html = render_template('result.html', right=session['answers'], total=session['total']) #Untuk menampilkan hasil quiz
     end_quiz()
     return html
 
 # Create application instance
-import os
+import os #Untuk mendapatkan path folder
 folder = os.getcwd()
 app = Flask(__name__, template_folder=folder, static_folder=folder)
 app.add_url_rule('/', 'index', index, methods=['POST', 'GET'])

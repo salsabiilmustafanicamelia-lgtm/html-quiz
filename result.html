@@ -4,14 +4,21 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/result.css') }}">
     <title>Quiz - Result Page</title>
 </head>
 <body>
-    <h1>Your Result</h1>
-    <div>
-        <h1>{{ right }} Right Answer.</h1>
-        <h2>Total Answers {{ total }}</h2>
+    <div class="page-wrapper">
+        <div class="result-card">
+        <div class="bar">— ▢ ⨉</div>
+        <h1 class="result-title">Your Result</h1>
+        <div>
+            <h2 class="score">{{ right }} Right Answer.</h2>
+            <p class="total">Total Answers {{ total }}</p>
+        </div>
+
+    <a href="{{ url_for('index')}}" class="play-button">Play Again?</a>
     </div>
-    <a href="{{ url_for('index')}}">Play Again?</a>
+    </div>
 </body>
 </html>
